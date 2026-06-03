@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Image Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 40px;
+            background-color: #f4f4f4;
+        }
+        #image {
+            width: 500px;
+            height: 300px;
+            margin: 20px auto;
+            background-image: url('');
+            background-size: cover;
+            background-position: center;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #333;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .thumbnails img {
+            width: 100px;
+            height: 70px;
+            object-fit: cover;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+        .thumbnails img:hover {
+            transform: scale(1.05);
+        }
+        .info {
+            margin-top: 20px;
+            font-style: italic;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Dynamic Image Gallery</h1>
+<p>Hover over an image below to display here.</p>
+
+<div id="image">Hover over an image below to display here.</div>
+
+<div class="thumbnails">
+    <img class="preview" src="https://picsum.photos/id/1015/200/150" alt="Mountain landscape">
+    <img class="preview" src="https://picsum.photos/id/104/200/150" alt="River and bridge">
+    <img class="preview" src="https://picsum.photos/id/107/200/150" alt="Grass with flowers">
+</div>
+<div class="info">
+    💡 Hover any small image → large image + description changes.<br>
+    🖱️ Move mouse out of the large image area → original state restored.
+</div>
+
+<script>
+    // Get all thumbnail images
+    const previews = document.querySelectorAll('.preview');
+    const imageDiv = document.getElementById('image');
+
+    // Save original text and background for undo
+    let originalText = "Hover over an image below to display here.";
+    let originalBgImage = "";
+
+    // upDate function: called when hovering over a thumbnail
+    function upDate(previewPic) {
+        // a. Console log to check event triggering
+        console.log("upDate triggered");
+
+        // b. Print alt and src of the previewPic
+        console.log("Alt text:", previewPic.alt);
+        console.log("Image source:", previewPic.src);
+
+        // c. Change text of #image to the alt text
+        imageDiv.textContent = previewPic.alt;
+
+        // e. Change background image of #image to the thumbnail's src
+        imageDiv.style.backgroundImage = `url('${previewPic.src}')`;
+        imageDiv.style.backgroundSize = "cover";
+        imageDiv.style.backgroundPosition = "center";
+    }
+
+    // undo function: restore original state
+    function undo() {
+        console.log("undo triggered");
+
+        // a. Restore background image to original (empty)
+        imageDiv.style.backgroundImage = originalBgImage;
+
+        // b. Restore original text
+        imageDiv.textContent = originalText;
+    }
+
+    // Attach mouseover event to each thumbnail
+    previews.forEach((img) => {
+        img.addEventListener('mouseover', function() {
+            upDate(this);
+        });
+    });
+
+    // Undo when mouse leaves the large image div
+    imageDiv.addEventListener('mouseleave', function() {
+        undo();
+    });
+
+    // Initialize default state
+    imageDiv.style.backgroundImage = "";
+    imageDiv.textContent = originalText;
+
+    console.log("Gallery ready. Hover over any thumbnail.");
+</script>
+
+</body>
+</html>
